@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertanyaan Spesial 💙</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@700&display=swap');
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #87CEEB; 
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffffff66' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            border: 6px solid white;
+            width: 350px;
+            position: relative;
+            min-height: 200px;
+        }
+
+        h1 {
+            color: #000080; 
+            font-family: 'Pacifico', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            background-color: #000080; 
+            color: white;
+            min-width: 80px;
+            box-shadow: 0 4px 10px rgba(0,0,128,0.3);
+        }
+
+        #btn-ga {
+            position: absolute;
+            left: 55%; 
+        }
+
+        #btn-yaya {
+            position: absolute;
+            left: 20%; 
+        }
+
+        #btn-yaya:hover {
+            transform: scale(1.1);
+            background-color: #0000cd;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 id="question">Sayang aku ga? 🥺</h1>
+        <div class="btn-wrapper" id="wrapper">
+            <button id="btn-yaya" onclick="jawabanBenar()">YAYA</button>
+            <button id="btn-ga" onmouseover="pindahTombol()">g</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        const btnGa = document.getElementById('btn-ga');
+        const btnYaya = document.getElementById('btn-yaya');
+        const wrapper = document.getElementById('wrapper');
+
+        function pindahTombol() {
+            const randomX = Math.floor(Math.random() * 70);
+            const randomY = Math.floor(Math.random() * 20); 
+
+            btnGa.style.left = randomX + '%';
+            btnGa.style.top = randomY + 'px';
+
+            if(Math.abs(parseInt(btnGa.style.left) - 20) < 15) {
+                btnYaya.style.left = '70%';
+            } else {
+                btnYaya.style.left = '10%';
+            }
+        }
+
+        function jawabanBenar() {
+            var end = Date.now() + (2 * 1000);
+            var colors = ['#ff0000', '#ffffff', '#000080', '#ff69b4'];
+
+            (function frame() {
+              confetti({
+                particleCount: 5,
+                angle: 60,
+                spread: 55,
+                origin: { x: 0 },
+                colors: colors,
+                shapes: ['heart']
+              });
+              confetti({
+                particleCount: 5,
+                angle: 120,
+                spread: 55,
+                origin: { x: 1 },
+                colors: colors,
+                shapes: ['heart']
+              });
+
+              if (Date.now() < end) {
+                requestAnimationFrame(frame);
+              }
+            }());
+
+            document.getElementById('question').innerHTML = "I Love You Too! 💙✨";
+            document.getElementById('question').style.color = "#ff1493";
+            wrapper.style.display = "none";
+        }
+    </script>
+</body>
+</html>
